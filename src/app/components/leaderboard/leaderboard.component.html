@@ -1,0 +1,44 @@
+<div class="leaderboard">
+  <h3 class="lb-title">🏆 Top 10 Leaderboard</h3>
+
+  <div class="loading" *ngIf="loading">Loading scores...</div>
+
+  <div class="empty" *ngIf="!loading && scores.length === 0">
+    No scores yet — be the first!
+  </div>
+
+  <table *ngIf="!loading && scores.length > 0">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Player</th>
+        <th>Score</th>
+        <th>Lines</th>
+        <th>Lvl</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of scores; let i = index"
+          [class.me]="s.userId === currentUserId"
+          [class.gold]="i === 0"
+          [class.silver]="i === 1"
+          [class.bronze]="i === 2">
+        <td class="rank">
+          <span *ngIf="i === 0">🥇</span>
+          <span *ngIf="i === 1">🥈</span>
+          <span *ngIf="i === 2">🥉</span>
+          <span *ngIf="i > 2">{{ i + 1 }}</span>
+        </td>
+        <td class="player">
+          <img *ngIf="s.photoURL" [src]="s.photoURL" class="avatar" referrerpolicy="no-referrer" />
+          <span>{{ s.displayName }}</span>
+        </td>
+        <td class="score">{{ s.score | number }}</td>
+        <td>{{ s.linesCleared }}</td>
+        <td>{{ s.level }}</td>
+        <td class="date">{{ formatDate(s.updatedAt) }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

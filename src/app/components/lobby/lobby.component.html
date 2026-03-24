@@ -1,0 +1,92 @@
+<div class="lobby">
+  <div class="lobby-content">
+    <div class="lobby-header">
+      <h2>MULTIPLAYER</h2>
+      <button class="back-btn" (click)="onBack()">← Back</button>
+    </div>
+
+    <div class="name-section">
+      <label>Your Name</label>
+      <input
+        type="text"
+        [(ngModel)]="playerName"
+        placeholder="Enter your name..."
+        maxlength="20"
+        [disabled]="!!room"
+      />
+    </div>
+
+    <div class="tabs" *ngIf="!room">
+      <button
+        [class.active]="activeTab === 'create'"
+        (click)="setTab('create')">
+        Create Room
+      </button>
+      <button
+        [class.active]="activeTab === 'join'"
+        (click)="setTab('join')">
+        Join Room
+      </button>
+    </div>
+
+    <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+    <!-- Create Room Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'create' && !room">
+      <p class="tab-desc">Create a new room and share the ID with a friend</p>
+      <button class="action-btn" (click)="createRoom()" [disabled]="creating">
+        {{ creating ? 'Creating...' : 'Create Room' }}
+      </button>
+    </div>
+
+    <!-- Join Room Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'join' && !room">
+      <p class="tab-desc">Enter the room ID shared by your friend</p>
+      <div class="join-row">
+        <input
+          type="text"
+          [(ngModel)]="roomIdInput"
+          placeholder="Room ID (e.g. A1B2C3)"
+          maxlength="6"
+          style="text-transform: uppercase; letter-spacing: 4px;"
+        />
+        <button class="action-btn" (click)="joinRoom()" [disabled]="joining">
+          {{ joining ? 'Joining...' : 'Join' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Room Status -->
+    <div class="room-status" *ngIf="room">
+      <div class="room-id-section">
+        <div class="room-id-label">Room ID</div>
+        <div class="room-id-display">
+          <span class="room-id-text">{{ room.id }}</span>
+          <button class="copy-btn" (click)="copyRoomId()">
+            {{ copied ? '✓ Copied!' : 'Copy' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="players-section">
+        <div class="players-label">Players ({{ room.players.length }}/2)</div>
+        <div class="player-list">
+          <div class="player-item" *ngFor="let player of room.players">
+            <span class="player-dot"></span>
+            <span class="player-name">{{ player.name }}</span>
+            <span class="player-badge" *ngIf="player.id === multiplayer.getMyId()">You</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="waiting-msg" *ngIf="room.players.length < 2">
+        <div class="spinner"></div>
+        Waiting for another player...
+      </div>
+
+      <div class="starting-msg" *ngIf="room.players.length === 2">
+        <span class="ready-icon">✓</span> Both players connected! Starting...
+      </div>
+    </div>
+  </div>
+</div>

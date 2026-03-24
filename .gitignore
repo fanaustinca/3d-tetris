@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build output
+dist/
+.angular/
+
+# Environment files with real credentials — copy environment.example.ts and fill in your values
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

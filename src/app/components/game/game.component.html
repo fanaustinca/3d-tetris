@@ -1,0 +1,86 @@
+<div class="game-container">
+  <div class="game-hud">
+    <div class="hud-left">
+      <button class="hud-btn" (click)="onBack()">← Menu</button>
+      <div class="hud-stat">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-value">{{ state?.score ?? 0 }}</span>
+      </div>
+      <div class="hud-stat">
+        <span class="stat-label">LEVEL</span>
+        <span class="stat-value">{{ state?.level ?? 1 }}</span>
+      </div>
+      <div class="hud-stat">
+        <span class="stat-label">LINES</span>
+        <span class="stat-value">{{ state?.linesCleared ?? 0 }}</span>
+      </div>
+    </div>
+    <div class="hud-right" *ngIf="mode === 'multi'">
+      <div class="turn-indicator" [class.my-turn]="myTurn">
+        {{ myTurn ? 'YOUR TURN' : 'Waiting...' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-container" #canvasContainer></div>
+
+  <div class="controls-overlay">
+    <!-- Movement D-pad -->
+    <div class="dpad">
+      <div class="dpad-top">
+        <button class="ctrl-btn" (click)="moveBack()">▲</button>
+      </div>
+      <div class="dpad-row">
+        <button class="ctrl-btn" (click)="moveLeft()">◄</button>
+        <button class="ctrl-btn drop-btn" (click)="drop()">↓↓</button>
+        <button class="ctrl-btn" (click)="moveRight()">►</button>
+      </div>
+      <div class="dpad-bot">
+        <button class="ctrl-btn" (click)="moveForward()">▼</button>
+      </div>
+    </div>
+
+    <!-- Rotation buttons -->
+    <div class="rotation-btns">
+      <div class="rot-row">
+        <button class="ctrl-btn rot-btn" (click)="rotateZL()">↺Z</button>
+        <button class="ctrl-btn rot-btn" (click)="rotateZR()">↻Z</button>
+      </div>
+      <div class="rot-row">
+        <button class="ctrl-btn rot-btn" (click)="rotateXU()">↺X</button>
+        <button class="ctrl-btn rot-btn" (click)="rotateXD()">↻X</button>
+      </div>
+      <div class="rot-row">
+        <button class="ctrl-btn rot-btn" (click)="rotateYL()">↺Y</button>
+        <button class="ctrl-btn rot-btn" (click)="rotateYR()">↻Y</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game over overlay -->
+  <div class="gameover-overlay" *ngIf="state?.gameOver">
+    <div class="gameover-panel">
+      <h2>GAME OVER</h2>
+      <p class="final-score">{{ state?.score | number }}</p>
+      <p class="final-lines">Lines: {{ state?.linesCleared }} &nbsp;·&nbsp; Level: {{ state?.level }}</p>
+
+      <div class="score-saved new-best" *ngIf="scoreSaved && scoreNewBest">
+        🏆 New Personal Best!
+      </div>
+      <div class="score-saved" *ngIf="scoreSaved && !scoreNewBest">
+        ✓ Score saved
+      </div>
+      <div class="score-hint" *ngIf="!loggedIn">
+        Sign in to save scores
+      </div>
+
+      <div class="gameover-btns" *ngIf="mode === 'single'">
+        <button class="go-btn" (click)="restartGame()">Play Again</button>
+        <button class="go-btn go-btn-secondary" (click)="onBack()">Menu</button>
+      </div>
+      <div class="gameover-btns" *ngIf="mode === 'multi'">
+        <button class="go-btn go-btn-secondary" (click)="onBack()">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+</div>

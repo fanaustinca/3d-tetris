@@ -1,0 +1,5 @@
+<div class="app">
+  <app-menu *ngIf="phase==='menu'" (playSingle)="onPlaySingle()" (playMulti)="onPlayMulti()"></app-menu>
+  <app-lobby *ngIf="phase==='lobby'" (roomReady)="onRoomReady($event)" (back)="onBackToMenu()"></app-lobby>
+  <app-game *ngIf="phase==='game' || phase==='gameover'" [mode]="mode" [roomId]="roomId" (gameOver)="onGameOver()" (back)="onBackToMenu()"></app-game>
+</div>
